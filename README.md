@@ -31,7 +31,7 @@ cd minhngo248.github.io
 
 2. Install dependencies:
 ```bash
-npm install
+npm ci
 ```
 
 ## Available Scripts

@@ -62,8 +62,11 @@ export default function AboutPage() {
           </h2>
           <div className="text-slate-700 dark:text-slate-300 text-lg space-y-4 text-justify">
             <p>
-              I'm Minh Ngo, an active learner, and a backend developer with a passion for Cloud native technologies, 
-              DevOps practices, and building scalable applications that solve real-world problems.
+              I'm Minh Ngo, an active learner and a software and platform engineer with passionate about Cloud native technologies, 
+              DevOps practices, and building scalable applications that solve real-world problems. I work at <a href="https://en.outscale.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300">Outscale</a>, a brand of <a href="https://www.3ds.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300">Dassault Systèmes</a>.
+            </p>
+            <p>
+              At Outscale, I am part of the Messaging Services team within the Platform-as-a-Service department. Our mission is to provide our clients with a Topic-as-a-Service solution built on Kafka.
             </p>
             <p>
               My interest lies in designing and implementing robust backend systems using modern 

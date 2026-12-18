@@ -1,9 +1,9 @@
 export const skills = [
   { name: 'AWS' },
-  { name: 'Java' },
-  { name: 'Spring' },
+  { name: 'Kafka' },
+  { name: 'Platform Engineering' },
   { name: 'DevOps' },
   { name: 'Docker' },
   { name: 'Kubernetes' },
-  { name: 'Microservice' }
+  { name: 'System design' }
 ];
