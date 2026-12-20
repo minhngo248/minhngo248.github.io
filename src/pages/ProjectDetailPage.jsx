@@ -191,7 +191,7 @@ export default function ProjectDetailPage() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-white pt-20">
-        <article className="max-w-4xl mx-auto px-4 py-16">
+      <article className="max-w-6xl mx-auto px-4 py-16">
           {/* Back button */}
           <Link
             to="/about"
@@ -296,7 +296,7 @@ export default function ProjectDetailPage() {
                   </h6>
                 ),
                 p: ({ children }) => (
-                  <p className="mb-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base md:text-lg">
+                  <p className="mb-4 text-slate-700 dark:text-slate-300 leading-normal text-base md:text-lg">
                     {children}
                   </p>
                 ),
@@ -311,17 +311,17 @@ export default function ProjectDetailPage() {
                   </a>
                 ),
                 ul: ({ children }) => (
-                  <ul className="mb-6 space-y-2 text-slate-700 dark:text-slate-300 list-disc list-outside ml-6">
+                  <ul className="mb-4 space-y-1 text-slate-700 dark:text-slate-300 list-disc list-outside ml-6">
                     {children}
                   </ul>
                 ),
                 ol: ({ children }) => (
-                  <ol className="mb-6 space-y-2 text-slate-700 dark:text-slate-300 list-decimal list-outside ml-6">
+                  <ol className="mb-4 space-y-1 text-slate-700 dark:text-slate-300 list-decimal list-outside ml-6">
                     {children}
                   </ol>
                 ),
                 li: ({ children }) => (
-                  <li className="text-slate-700 dark:text-slate-300 leading-relaxed pl-2">
+                  <li className="text-slate-700 dark:text-slate-300 leading-normal pl-2">
                     {children}
                   </li>
                 ),
