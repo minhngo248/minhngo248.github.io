@@ -5,6 +5,21 @@ import mermaid from 'mermaid';
 import { findBlogById, BlogError } from '../utils/blogUtils';
 import ErrorBoundary from '../components/ErrorBoundary';
 
+// Generate a stable id from heading text so in-page links can scroll to it
+function headingId(children) {
+  const extract = (node) => {
+    if (typeof node === 'string' || typeof node === 'number') return String(node);
+    if (Array.isArray(node)) return node.map(extract).join('');
+    if (node && typeof node === 'object' && node.props) return extract(node.props.children);
+    return '';
+  };
+  return extract(children)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-');
+}
+
 // Mermaid component
 function MermaidDiagram({ chart }) {
   const ref = useRef(null);
@@ -251,22 +266,22 @@ export default function BlogDetailPage() {
             components={{
               // Enhanced styling for markdown elements with better typography and spacing
               h1: ({ children }) => (
-                <h1 className="text-3xl md:text-4xl font-bold mb-6 mt-8 first:mt-0 text-slate-900 dark:text-white border-b border-slate-300 dark:border-slate-700 pb-4 leading-tight">
+                <h1 id={headingId(children)} className="text-3xl md:text-4xl font-bold mb-6 mt-8 first:mt-0 text-slate-900 dark:text-white border-b border-slate-300 dark:border-slate-700 pb-4 leading-tight">
                   {children}
                 </h1>
               ),
               h2: ({ children }) => (
-                <h2 className="text-2xl md:text-3xl font-bold mb-4 mt-10 text-blue-600 dark:text-blue-400 leading-tight">
+                <h2 id={headingId(children)} className="text-2xl md:text-3xl font-bold mb-4 mt-10 text-blue-600 dark:text-blue-400 leading-tight">
                   {children}
                 </h2>
               ),
               h3: ({ children }) => (
-                <h3 className="text-xl md:text-2xl font-bold mb-3 mt-8 text-cyan-600 dark:text-cyan-400 leading-tight">
+                <h3 id={headingId(children)} className="text-xl md:text-2xl font-bold mb-3 mt-8 text-cyan-600 dark:text-cyan-400 leading-tight">
                   {children}
                 </h3>
               ),
               h4: ({ children }) => (
-                <h4 className="text-lg md:text-xl font-bold mb-2 mt-6 text-slate-900 dark:text-white leading-tight">
+                <h4 id={headingId(children)} className="text-lg md:text-xl font-bold mb-2 mt-6 text-slate-900 dark:text-white leading-tight">
                   {children}
                 </h4>
               ),
@@ -285,16 +300,26 @@ export default function BlogDetailPage() {
                   {children}
                 </p>
               ),
-              a: ({ href, children }) => (
-                <a 
-                  href={href} 
-                  className="text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 underline decoration-blue-500/50 dark:decoration-blue-400/50 hover:decoration-blue-400 dark:hover:decoration-blue-300 underline-offset-2 transition-colors font-medium"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {children}
-                </a>
-              ),
+              a: ({ href, children }) => {
+                const isInternalLink = typeof href === 'string' && href.startsWith('#');
+                return (
+                  <a
+                    href={href}
+                    onClick={(e) => {
+                      if (!isInternalLink) return;
+                      e.preventDefault();
+                      const target = document.getElementById(href.slice(1));
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }}
+                    className="text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 underline decoration-blue-500/50 dark:decoration-blue-400/50 hover:decoration-blue-400 dark:hover:decoration-blue-300 underline-offset-2 transition-colors font-medium"
+                    {...(isInternalLink ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                  >
+                    {children}
+                  </a>
+                );
+              },
               ul: ({ children }) => (
                 <ul className="mb-6 space-y-2 text-slate-700 dark:text-slate-300 list-disc list-outside ml-6">
                   {children}
