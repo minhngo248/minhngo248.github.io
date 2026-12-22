@@ -32,7 +32,7 @@ function MermaidDiagram({ chart }) {
     renderDiagram();
   }, [chart]);
 
-  return <div ref={ref} dangerouslySetInnerHTML={{ __html: svg }} className="my-8 flex justify-center" />;
+  return <div ref={ref} dangerouslySetInnerHTML={{ __html: svg }} className="my-8 flex justify-center max-w-full overflow-x-auto [&_svg]:max-w-full [&_svg]:h-auto" />;
 }
 
 export default function ProjectDetailPage() {

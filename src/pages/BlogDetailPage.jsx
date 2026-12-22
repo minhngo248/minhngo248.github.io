@@ -5,6 +5,73 @@ import mermaid from 'mermaid';
 import { findBlogById, BlogError } from '../utils/blogUtils';
 import ErrorBoundary from '../components/ErrorBoundary';
 
+// ArchDiagram — renders an "arch" code block as a vertical stack of layers.
+// Each layer's items are laid out horizontally and wrap to new lines.
+// Use ">" within an item to stack sub-items vertically inside one cell:
+//   PaaS: Messaging Services > Kubernetes
+// means Kubernetes sits beneath Messaging Services inside the PaaS box.
+function ArchItem({ text }) {
+  const parts = text.split('>').map(s => s.trim()).filter(Boolean);
+  return (
+    <div className="flex flex-col items-center gap-1">
+      {parts.map((part, i) => (
+        <div key={i} className="flex flex-col items-center gap-1 w-full">
+          {i > 0 && (
+            <span className="text-slate-400 dark:text-slate-500 text-xs leading-none select-none">↓</span>
+          )}
+          <div className="border border-slate-600 dark:border-slate-300 rounded bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm text-slate-800 dark:text-slate-200 font-medium whitespace-nowrap">
+            {part}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ArchDiagram({ spec }) {
+  const layers = spec
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean)
+    .map(line => {
+      const colon = line.indexOf(':');
+      if (colon === -1) return null;
+      const name = line.slice(0, colon).trim();
+      const raw = line.slice(colon + 1).trim();
+      const items = raw ? raw.split(',').map(s => s.trim()).filter(Boolean) : [];
+      return { name, items };
+    })
+    .filter(Boolean);
+
+  return (
+    <div className="my-8 w-full overflow-x-auto">
+      <div className="flex flex-col gap-0 min-w-fit mx-auto w-full">
+        {layers.map((layer, li) => (
+          <div key={li} className="flex flex-col items-stretch">
+            <div className="border border-slate-500 dark:border-slate-400 rounded-lg bg-slate-200/60 dark:bg-slate-700/60 p-4">
+              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3 text-center">
+                {layer.name}
+              </div>
+              <div className="flex flex-row flex-wrap justify-center gap-3">
+                {layer.items.length > 0 ? layer.items.map((item, ii) => (
+                  <ArchItem key={ii} text={item} />
+                )) : (
+                  <ArchItem text={layer.name} />
+                )}
+              </div>
+            </div>
+            {li < layers.length - 1 && (
+              <div className="flex justify-center py-1 text-slate-400 dark:text-slate-500 text-xl leading-none select-none">
+                ↓
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // Generate a stable id from heading text so in-page links can scroll to it
 function headingId(children) {
   const extract = (node) => {
@@ -47,7 +114,7 @@ function MermaidDiagram({ chart }) {
     renderDiagram();
   }, [chart]);
 
-  return <div ref={ref} dangerouslySetInnerHTML={{ __html: svg }} className="my-8 flex justify-center" />;
+  return <div ref={ref} dangerouslySetInnerHTML={{ __html: svg }} className="my-8 flex justify-center max-w-full overflow-x-auto [&_svg]:max-w-full [&_svg]:h-auto" />;
 }
 
 export default function BlogDetailPage() {
@@ -347,6 +414,11 @@ export default function BlogDetailPage() {
                 // Handle mermaid diagrams
                 if (!inline && language === 'mermaid') {
                   return <MermaidDiagram chart={String(children).replace(/\n$/, '')} />;
+                }
+
+                // Handle arch diagrams
+                if (!inline && language === 'arch') {
+                  return <ArchDiagram spec={String(children).replace(/\n$/, '')} />;
                 }
                 
                 return inline ? (
