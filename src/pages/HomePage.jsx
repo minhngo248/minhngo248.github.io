@@ -25,6 +25,14 @@ export default function HomePage() {
               Download CV
             </a>
           </div>
+          <div className="mt-8">
+            <a href="https://certdirectory.io/profile/minh-ngo?utm_source=github&utm_medium=readme" target="_blank" rel="noopener noreferrer">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcSet="https://certdirectory.io/badge/minh-ngo.svg?style=card&theme=dark" />
+                <img alt="Minh NGO on CertDirectory" src="https://certdirectory.io/badge/minh-ngo.svg?style=card" />
+              </picture>
+            </a>
+          </div>
         </div>
         <div className="hidden md:block">
           <div className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 dark:from-blue-500/20 dark:to-cyan-500/20 p-8 rounded-lg border border-blue-400/20 dark:border-blue-400/30">
